@@ -1,127 +1,430 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>0slime0 | Portfolio</title>
+
+    <title>0slime0 | Developer Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090914;
+            color: #eeeef5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 9, 20, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #28243c;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #a78bfa;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: #aaa;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .status {
+            color: #a78bfa;
+            border: 1px solid #6741a5;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 70px);
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #a78bfa;
+        }
+
+        .hero p {
+            color: #aaa;
+            max-width: 600px;
+            margin-bottom: 15px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #8b5cf6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 9px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #7042d5;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 75px 9%;
+        }
+
+        .section-title {
+            color: #a78bfa;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #151526;
+            border: 1px solid #292944;
+            border-radius: 14px;
+            padding: 24px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #8b5cf6;
+        }
+
+        .card h3 {
+            color: #c4b5fd;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #aaa;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: #201b38;
+            border: 1px solid #49377c;
+            color: #d8ccff;
+            padding: 9px 16px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .skill:hover {
+            background: #49377c;
+        }
+
+        ul {
+            padding-left: 22px;
+            color: #bbb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #28243c;
+            color: #777;
+        }
+
+        #clock {
+            color: #a78bfa;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+                font-size: 13px;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <header>
-        <h1>0slime0</h1>
-        <p>Programmer | Game Developer | Web Designer</p>
+        <a href="#" class="logo">0slime0.</a>
 
         <nav>
-            <a href="#about">About Me</a> |
-            <a href="#skills">Skills</a> |
-            <a href="#projects">Projects</a> |
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#aperio">Aperio</a>
+            <a href="#binary">Logic</a>
             <a href="#hobbies">Hobbies</a>
         </nav>
     </header>
 
-    <hr>
-
     <main>
 
+        <div class="hero">
+
+            <span class="status">
+                ● Currently a Roblox Developer
+            </span>
+
+            <h1>Hello, I'm <span>0slime0.</span></h1>
+
+            <p>
+                Programmer, game developer, and web designer.
+                I enjoy building digital experiences,
+                experimenting with technology, and learning
+                how computers work.
+            </p>
+
+            <a href="#about" class="button">
+                Explore My Portfolio
+            </a>
+
+            <div id="clock"></div>
+
+        </div>
+
         <section id="about">
-            <h2>About Me</h2>
 
-            <p><strong>Username:</strong> 0slime0</p>
-            <p><strong>Nickname:</strong> Pat</p>
-            <p><strong>Age:</strong> 14</p>
-            <p><strong>Current Status:</strong> Roblox Developer</p>
+            <h2 class="section-title">About Me</h2>
 
-            <p>
-                Hello! I'm Pat, also known as 0slime0.
-                I'm a game developer and website designer
-                interested in programming and technology.
-            </p>
+            <div class="card">
+                <h3>Who am I?</h3>
 
-            <p>
-                I develop Roblox games, anime-inspired projects,
-                websites, and automatic script obfuscation tools
-                through Aperio.
-            </p>
+                <p>
+                    Hello! I'm Pat, also known as 0slime0.
+                    I'm a developer interested in game development,
+                    web design, artificial intelligence,
+                    and computer science.
+                </p>
+
+                <p>
+                    I develop Roblox games, anime-inspired
+                    projects, websites, and automation tools.
+                </p>
+            </div>
+
         </section>
-
-        <hr>
 
         <section id="dreams">
-            <h2>My Dream Careers</h2>
 
-            <ul>
-                <li>Programmer</li>
-                <li>Game Developer</li>
-                <li>Web Designer</li>
-                <li>Computer Engineering</li>
-            </ul>
+            <h2 class="section-title">Dream Careers</h2>
+
+            <div class="card-container">
+
+                <div class="card">
+                    <h3>Programmer</h3>
+                    <p>Building software and solving problems.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Game Developer</h3>
+                    <p>Creating interactive gaming experiences.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Web Designer</h3>
+                    <p>Designing and developing websites.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Computer Engineer</h3>
+                    <p>Exploring hardware and computer systems.</p>
+                </div>
+
+            </div>
+
         </section>
-
-        <hr>
 
         <section id="skills">
-            <h2>Programming Languages</h2>
 
-            <ul>
-                <li>Luau</li>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Java</li>
-                <li>C++</li>
-                <li>C</li>
-                <li>C#</li>
-                <li>Python</li>
-            </ul>
+            <h2 class="section-title">Programming Languages</h2>
+
+            <div class="skills">
+                <span class="skill">Luau</span>
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">Java</span>
+                <span class="skill">C++</span>
+                <span class="skill">C</span>
+                <span class="skill">C#</span>
+                <span class="skill">Python</span>
+            </div>
+
         </section>
-
-        <hr>
 
         <section id="projects">
-            <h2>What I Do</h2>
 
-            <article>
-                <h3>Game Development</h3>
-                <p>
-                    Developing Roblox games, game mechanics,
-                    animations, NPC systems, and GUI interfaces.
-                </p>
-            </article>
+            <h2 class="section-title">What I Do</h2>
 
-            <article>
-                <h3>Web Development</h3>
-                <p>
-                    Designing websites using HTML and
-                    exploring modern web technologies.
-                </p>
-            </article>
+            <div class="card-container">
 
-            <article>
-                <h3>Aperio</h3>
-                <p>
-                    Developing automatic script obfuscation tools.
-                </p>
-            </article>
+                <div class="card">
+                    <h3>Game Development</h3>
+                    <p>
+                        Roblox game mechanics, NPC systems,
+                        animations, and GUI interfaces.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Web Development</h3>
+                    <p>
+                        Building websites using HTML,
+                        CSS, and JavaScript.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>AI Development</h3>
+                    <p>
+                        Exploring AI prompting and
+                        experimenting with AI models.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>GUI Design</h3>
+                    <p>
+                        Creating graphical interfaces
+                        and exploring user experience.
+                    </p>
+                </div>
+
+            </div>
+
         </section>
 
-        <hr>
+        <section id="aperio">
+
+            <h2 class="section-title">Aperio</h2>
+
+            <div class="card">
+                <h3>Automatic Script Obfuscation</h3>
+
+                <p>
+                    Aperio is a project focused on automatic
+                    script obfuscation and code protection.
+                </p>
+
+                <p>
+                    <strong>Special credit:</strong>
+                    raja_pendek21
+                </p>
+            </div>
+
+        </section>
+
+        <section id="binary">
+
+            <h2 class="section-title">Binary & Digital Logic</h2>
+
+            <div class="card">
+                <h3>Understanding How Computers Think</h3>
+
+                <p>
+                    I'm a binary enthusiast interested in
+                    how computers represent and process
+                    information using 0s and 1s.
+                </p>
+
+                <p>
+                    I'm currently studying Boolean algebra,
+                    truth tables, digital logic, and
+                    fundamental logic gates.
+                </p>
+
+                <h3>Logic Gates</h3>
+
+                <ul>
+                    <li>AND</li>
+                    <li>OR</li>
+                    <li>NOT</li>
+                    <li>NAND</li>
+                    <li>NOR</li>
+                    <li>XOR</li>
+                    <li>XNOR</li>
+                </ul>
+            </div>
+
+        </section>
 
         <section id="hobbies">
-            <h2>My Hobbies</h2>
 
-            <ul>
-                <li>Playing chess</li>
-                <li>AI prompting</li>
-                <li>Creating AI models using Python and Lua</li>
-                <li>GUI designing</li>
-                <li>Programming</li>
-            </ul>
+            <h2 class="section-title">My Hobbies</h2>
+
+            <div class="card">
+                <ul>
+                    <li>Playing Chess</li>
+                    <li>AI Prompting</li>
+                    <li>Experimenting with AI Models</li>
+                    <li>GUI Designing</li>
+                    <li>Programming</li>
+                    <li>Studying Binary and Logic Gates</li>
+                </ul>
+            </div>
+
         </section>
-
-        <hr>
 
     </main>
 
@@ -129,6 +432,47 @@
         <p>Created by 0slime0</p>
         <p>© 2026 0slime0. All rights reserved.</p>
     </footer>
+
+    <script>
+        // Live clock
+
+        function updateClock() {
+            const now = new Date();
+
+            document.getElementById("clock").textContent =
+                "Local time: " + now.toLocaleTimeString();
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+
+        // Navigation active section
+
+        const sections = document.querySelectorAll("main section");
+        const navLinks = document.querySelectorAll("nav a");
+
+        window.addEventListener("scroll", function() {
+
+            let current = "";
+
+            sections.forEach(section => {
+                const top = section.offsetTop - 150;
+
+                if (window.scrollY >= top) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color =
+                    link.getAttribute("href") === "#" + current
+                    ? "#a78bfa"
+                    : "#aaa";
+            });
+
+        });
+    </script>
 
 </body>
 </html>
