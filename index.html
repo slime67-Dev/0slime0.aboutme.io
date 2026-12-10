@@ -1,478 +1,126 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>0slime0 | Developer Portfolio</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #090914;
-            color: #eeeef5;
-            font-family: Arial, sans-serif;
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(9, 9, 20, 0.95);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid #28243c;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            color: #a78bfa;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        nav a {
-            color: #aaa;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #a78bfa;
-        }
-
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        .status {
-            color: #a78bfa;
-            border: 1px solid #6741a5;
-            padding: 6px 16px;
-            border-radius: 30px;
-            margin-bottom: 25px;
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 7vw, 70px);
-            margin-bottom: 10px;
-        }
-
-        .hero h1 span {
-            color: #a78bfa;
-        }
-
-        .hero p {
-            color: #aaa;
-            max-width: 600px;
-            margin-bottom: 15px;
-        }
-
-        .button {
-            display: inline-block;
-            background: #8b5cf6;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 9px;
-            margin-top: 15px;
-            transition: 0.3s;
-        }
-
-        .button:hover {
-            background: #7042d5;
-            transform: translateY(-3px);
-        }
-
-        section {
-            padding: 75px 9%;
-        }
-
-        .section-title {
-            color: #a78bfa;
-            font-size: 30px;
-            margin-bottom: 25px;
-        }
-
-        .card-container {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: #151526;
-            border: 1px solid #292944;
-            border-radius: 14px;
-            padding: 24px;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: #8b5cf6;
-        }
-
-        .card h3 {
-            color: #c4b5fd;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #aaa;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .skill {
-            background: #201b38;
-            border: 1px solid #49377c;
-            color: #d8ccff;
-            padding: 9px 16px;
-            border-radius: 8px;
-            transition: 0.2s;
-        }
-
-        .skill:hover {
-            background: #49377c;
-        }
-
-        ul {
-            padding-left: 22px;
-            color: #bbb;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #28243c;
-            color: #777;
-        }
-
-        #clock {
-            color: #a78bfa;
-            margin-top: 12px;
-        }
-
-        @media (max-width: 650px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 12px;
-                font-size: 13px;
-            }
-
-            section {
-                padding: 55px 7%;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b12">
+  <title>0slime0 | Developer Portfolio</title>
+  <meta name="description" content="The developer portfolio of 0slime0 — Roblox and web developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-    <header>
-        <a href="#" class="logo">0slime0.</a>
+  <header class="site-header">
+    <a class="logo" href="#home">0slime<span>0</span><i>.</i></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="navMenu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a class="nav-contact" href="mailto:hello@example.com">Contact ↗</a>
+    </nav>
+  </header>
 
-        <nav>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#aperio">Aperio</a>
-            <a href="#binary">Logic</a>
-            <a href="#hobbies">Hobbies</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <div class="hero">
-
-            <span class="status">
-                ● Currently a Roblox Developer
-            </span>
-
-            <h1>Hello, I'm <span>0slime0.</span></h1>
-
-            <p>
-                Programmer, game developer, and web designer.
-                I enjoy building digital experiences,
-                experimenting with technology, and learning
-                how computers work.
-            </p>
-
-            <a href="#about" class="button">
-                Explore My Portfolio
-            </a>
-
-            <div id="clock"></div>
-
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR CREATIVE PROJECTS</div>
+        <p class="hello">Hey, I'm</p>
+        <h1>0slime<span>0</span><i>.</i></h1>
+        <h2>I build <span id="typedText">games</span><span class="cursor">|</span></h2>
+        <p class="hero-description">
+          Roblox developer and web designer who enjoys turning ideas into
+          interactive experiences, useful tools, and clean interfaces.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span>↘</span></a>
+          <a class="button button-quiet" href="#about">More about me</a>
         </div>
+        <div class="hero-meta"><span>BASED IN THE DIGITAL WORLD</span><span>●</span><span>ALWAYS LEARNING</span></div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="code-window">
+          <div class="window-top"><div class="window-dots"><b></b><b></b><b></b></div><span>developer.lua</span><span>•••</span></div>
+          <div class="code-lines">
+            <p><span class="line-no">01</span><span class="purple">local</span> developer = {</p>
+            <p><span class="line-no">02</span>&nbsp;&nbsp;name = <span class="green">"0slime0"</span>,</p>
+            <p><span class="line-no">03</span>&nbsp;&nbsp;focus = <span class="green">"building"</span>,</p>
+            <p><span class="line-no">04</span>&nbsp;&nbsp;creative = <span class="orange">true</span>,</p>
+            <p><span class="line-no">05</span>}</p>
+            <p class="code-gap"><span class="line-no">06</span><span class="comment">-- turning ideas into reality</span></p>
+            <p><span class="line-no">07</span><span class="purple">return</span> developer</p>
+          </div>
+          <div class="window-bottom"><span><i></i> SYSTEM ONLINE</span><span>UTF-8</span></div>
+        </div>
+        <div class="floating-tag tag-top">{" "} &lt;/&gt; WEB</div>
+        <div class="floating-tag tag-bottom">✳ LUAU DEV</div>
+      </div>
+    </section>
 
-        <section id="about">
+    <section class="section about-section" id="about">
+      <div class="section-heading reveal"><p class="eyebrow">01 / INTRODUCTION</p><h2>A little <span>about me.</span></h2></div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="large-copy">I like making things that are <span>useful, creative,</span> and fun to use.</p>
+          <p>I'm a developer interested in Roblox game systems and website design. I enjoy learning how things work, solving problems, and experimenting with new ideas.</p>
+          <p>My current focus is improving my programming skills and building projects that I can be proud of.</p>
+        </div>
+        <div class="fact-card reveal">
+          <div class="fact"><span>01</span><div><b>Roblox development</b><small>Gameplay systems, scripting & UI</small></div></div>
+          <div class="fact"><span>02</span><div><b>Web development</b><small>Building websites with HTML, CSS & JS</small></div></div>
+          <div class="fact"><span>03</span><div><b>Always learning</b><small>Exploring tools, languages & ideas</small></div></div>
+        </div>
+      </div>
+    </section>
 
-            <h2 class="section-title">About Me</h2>
+    <section class="section" id="skills">
+      <div class="section-heading reveal"><p class="eyebrow">02 / TOOLKIT</p><h2>My <span>toolbox.</span></h2></div>
+      <div class="skills-grid reveal">
+        <article class="skill-card"><span class="skill-icon">⌘</span><h3>Programming</h3><p>Luau · Python · JavaScript · C · C++ · C# · Java</p></article>
+        <article class="skill-card"><span class="skill-icon">&lt;/&gt;</span><h3>Web</h3><p>HTML · CSS · Responsive layouts · UI design</p></article>
+        <article class="skill-card"><span class="skill-icon">◈</span><h3>Game development</h3><p>Roblox scripting · Gameplay logic · Interfaces</p></article>
+      </div>
+    </section>
 
-            <div class="card">
-                <h3>Who am I?</h3>
+    <section class="section" id="projects">
+      <div class="section-heading reveal"><p class="eyebrow">03 / SELECTED WORK</p><h2>Things I've <span>worked on.</span></h2></div>
+      <div class="projects-grid">
+        <article class="project-card reveal"><div class="project-top"><span>01 / ROBLOX</span><span>↗</span></div><div class="project-symbol">◈</div><h3>Anime Traveler</h3><p>Roblox game development, scripting, and gameplay systems.</p><div class="project-tags"><span>Luau</span><span>Roblox</span><span>Systems</span></div></article>
+        <article class="project-card reveal"><div class="project-top"><span>02 / TOOLING</span><span>↗</span></div><div class="project-symbol">⌘</div><h3>Aperio</h3><p>An automatic script obfuscator project.</p><div class="project-tags"><span>Programming</span><span>Tool</span></div></article>
+        <article class="project-card reveal"><div class="project-top"><span>03 / WEB</span><span>↗</span></div><div class="project-symbol">&lt;/&gt;</div><h3>Personal websites</h3><p>Web design experiments focused on layout, style, and interaction.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+      </div>
+    </section>
 
-                <p>
-                    Hello! I'm Pat, also known as 0slime0.
-                    I'm a developer interested in game development,
-                    web design, artificial intelligence,
-                    and computer science.
-                </p>
+    <section class="section music-section" id="music">
+      <div class="section-heading reveal"><p class="eyebrow">04 / LISTENING ROOM</p><h2>A little <span>music.</span></h2></div>
+      <div class="music-card reveal">
+        <div class="music-art">♫</div>
+        <div class="music-info"><p class="eyebrow">CURRENT FEATURE</p><h3>Playful Massacre</h3><p>Listen through the Spotify player.</p></div>
+        <div class="spotify-embed">
+          <!-- Spotify playlist embed supplied by the site owner. -->
+          <iframe title="Spotify music player" src="https://open.spotify.com/embed/playlist/0xCbMSh4hX9G8lccX1jkNz?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </div>
+      <p class="music-note">Spotify requires visitors to press play. This player embeds your Spotify playlist. Visitors can press play to listen.</p>
+    </section>
 
-                <p>
-                    I develop Roblox games, anime-inspired
-                    projects, websites, and automation tools.
-                </p>
-            </div>
+    <section class="section contact-section" id="contact">
+      <p class="eyebrow reveal">05 / GET IN TOUCH</p>
+      <h2 class="reveal">Have an idea?<br><span>Let's build it.</span></h2>
+      <a class="button button-primary reveal" href="mailto:hello@example.com">Say hello <span>↗</span></a>
+      <p class="contact-note">Replace hello@example.com with your public contact email.</p>
+    </section>
+  </main>
 
-        </section>
-
-        <section id="dreams">
-
-            <h2 class="section-title">Dream Careers</h2>
-
-            <div class="card-container">
-
-                <div class="card">
-                    <h3>Programmer</h3>
-                    <p>Building software and solving problems.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Game Developer</h3>
-                    <p>Creating interactive gaming experiences.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Web Designer</h3>
-                    <p>Designing and developing websites.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Computer Engineer</h3>
-                    <p>Exploring hardware and computer systems.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <section id="skills">
-
-            <h2 class="section-title">Programming Languages</h2>
-
-            <div class="skills">
-                <span class="skill">Luau</span>
-                <span class="skill">HTML</span>
-                <span class="skill">CSS</span>
-                <span class="skill">JavaScript</span>
-                <span class="skill">Java</span>
-                <span class="skill">C++</span>
-                <span class="skill">C</span>
-                <span class="skill">C#</span>
-                <span class="skill">Python</span>
-            </div>
-
-        </section>
-
-        <section id="projects">
-
-            <h2 class="section-title">What I Do</h2>
-
-            <div class="card-container">
-
-                <div class="card">
-                    <h3>Game Development</h3>
-                    <p>
-                        Roblox game mechanics, NPC systems,
-                        animations, and GUI interfaces.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Web Development</h3>
-                    <p>
-                        Building websites using HTML,
-                        CSS, and JavaScript.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>AI Development</h3>
-                    <p>
-                        Exploring AI prompting and
-                        experimenting with AI models.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>GUI Design</h3>
-                    <p>
-                        Creating graphical interfaces
-                        and exploring user experience.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <section id="aperio">
-
-            <h2 class="section-title">Aperio</h2>
-
-            <div class="card">
-                <h3>Automatic Script Obfuscation</h3>
-
-                <p>
-                    Aperio is a project focused on automatic
-                    script obfuscation and code protection.
-                </p>
-
-                <p>
-                    <strong>Special credit:</strong>
-                    raja_pendek21
-                </p>
-            </div>
-
-        </section>
-
-        <section id="binary">
-
-            <h2 class="section-title">Binary & Digital Logic</h2>
-
-            <div class="card">
-                <h3>Understanding How Computers Think</h3>
-
-                <p>
-                    I'm a binary enthusiast interested in
-                    how computers represent and process
-                    information using 0s and 1s.
-                </p>
-
-                <p>
-                    I'm currently studying Boolean algebra,
-                    truth tables, digital logic, and
-                    fundamental logic gates.
-                </p>
-
-                <h3>Logic Gates</h3>
-
-                <ul>
-                    <li>AND</li>
-                    <li>OR</li>
-                    <li>NOT</li>
-                    <li>NAND</li>
-                    <li>NOR</li>
-                    <li>XOR</li>
-                    <li>XNOR</li>
-                </ul>
-            </div>
-
-        </section>
-
-        <section id="hobbies">
-
-            <h2 class="section-title">My Hobbies</h2>
-
-            <div class="card">
-                <ul>
-                    <li>Playing Chess</li>
-                    <li>AI Prompting</li>
-                    <li>Experimenting with AI Models</li>
-                    <li>GUI Designing</li>
-                    <li>Programming</li>
-                    <li>Studying Binary and Logic Gates</li>
-                </ul>
-            </div>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>Created by 0slime0</p>
-        <p>© 2026 0slime0. All rights reserved.</p>
-    </footer>
-
-    <script>
-        // Live clock
-
-        function updateClock() {
-            const now = new Date();
-
-            document.getElementById("clock").textContent =
-                "Local time: " + now.toLocaleTimeString();
-        }
-
-        updateClock();
-
-        setInterval(updateClock, 1000);
-
-        // Navigation active section
-
-        const sections = document.querySelectorAll("main section");
-        const navLinks = document.querySelectorAll("nav a");
-
-        window.addEventListener("scroll", function() {
-
-            let current = "";
-
-            sections.forEach(section => {
-                const top = section.offsetTop - 150;
-
-                if (window.scrollY >= top) {
-                    current = section.getAttribute("id");
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.style.color =
-                    link.getAttribute("href") === "#" + current
-                    ? "#a78bfa"
-                    : "#aaa";
-            });
-
-        });
-    </script>
-
+  <footer><a class="logo" href="#home">0slime<span>0</span><i>.</i></a><p>Designed & built with curiosity.</p><span>© <span id="year"></span> 0slime0</span></footer>
 </body>
 </html>
